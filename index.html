@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment 𝕽𝖞𝖚 𝕺𝖋𝖋𝖎𝖈𝖎𝖆𝖑</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        /* Definisi Variabel Warna Dasar (Default: Dark Mode) */
+        :root {
+            --glow1: #00ffff;
+            --glow2: #ff00ff;
+            --main-bg: #0d0d1a; /* Background utama */
+            --main-color: #fff; /* Warna teks utama */
+            --glass: rgba(0, 0, 0, .35); /* Efek kaca */
+            --card-bg: rgba(0, 0, 0, .35); /* Background card */
+            --border-color: rgba(255,255,255,.1); /* Warna border */
+            --text-secondary: rgba(255,255,255,.7); /* Warna teks sekunder */
+            --radius: 16px;
+        }
+
+        /* Light Mode Variables */
+        body.light-mode {
+            --glow1: #1e90ff; /* Biru terang */
+            --glow2: #ff4500; /* Oranye/Merah terang */
+            --main-bg: #f0f0f5; /* Background terang */
+            --main-color: #1a1a2e; /* Warna teks gelap */
+            --glass: rgba(255, 255, 255, .7); /* Efek kaca terang */
+            --card-bg: rgba(255, 255, 255, .7); /* Background card terang */
+            --border-color: rgba(0, 0, 0, .1); /* Warna border gelap */
+            --text-secondary: rgba(26, 26, 46, .7); /* Warna teks sekunder gelap */
+            
+            background-image: url('https://files.catbox.moe/9vehvx.jpeg'); 
+            background-color: var(--main-bg); 
+            color: var(--main-color);
+        }
+
+        /* Override untuk Light Mode agar elemen tetap terlihat baik */
+        body.light-mode header,
+        body.light-mode .card,
+        body.light-mode ul.list li,
+        body.light-mode .calc-wrapper {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 15px rgba(0,0,0,.1);
+        }
+        
+        body.light-mode .modal-content {
+             background: var(--main-bg); 
+             border: 2px solid var(--glow2);
+             box-shadow: 0 0 30px var(--glow2);
+        }
+
+        body.light-mode header .logo {
+             text-shadow: 0 0 6px var(--glow1);
+             color: var(--main-color);
+        }
+
+        body.light-mode .card:hover {
+            box-shadow: 0 0 25px rgba(255, 69, 0, 0.45);
+        }
+        
+        body.light-mode .card div span {
+            color: var(--main-color);
+            text-shadow: 0 0 4px var(--glow1);
+        }
+        
+        body.light-mode .sub-list {
+            color: var(--glow2); 
+        }
+        
+        /* OVERRIDE WELCOME MODAL FOR LIGHT MODE */
+        body.light-mode #welcomeModal .modal-content {
+             background: var(--main-bg); 
+             border: 2px solid var(--glow1); /* Warna border disesuaikan */
+             box-shadow: 0 0 30px var(--glow1); /* Warna shadow disesuaikan */
+        }
+        body.light-mode #welcomeText {
+             color: var(--main-color);
+             text-shadow: 0 0 10px var(--glow2);
+        }
+
+        /* --- Style yang Tidak Berubah (Diambil dari sebelumnya) --- */
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Orbitron',monospace}
+
+        body {
+            background-image: url('https://files.catbox.moe/9vehvx.jpeg'); 
+            background-color: var(--main-bg);
+            background-size: cover; 
+            background-position: center center;
+            background-repeat: no-repeat;
+            
+            color: var(--main-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+        }
+        
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--glow1);
+            box-shadow: 0 0 6px var(--glow1);
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(1); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10; 
+        }
+        header .logo {
+            font-weight: 900;
+            font-size: 22px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px var(--glow1);
+        }
+        
+        /* --- Style Icon Group Baru --- */
+        header .icon-group {
+            display: flex;
+            align-items: flex-end; /* Memastikan teks caption sejajar di bawah */
+            gap: 10px; 
+            padding: 5px; 
+            border-radius: 50px; 
+            box-shadow: 0 0 15px var(--glow2); 
+            background: rgba(255, 0, 255, 0.1); 
+            border: 1px solid rgba(255, 0, 255, 0.3);
+        }
+        
+        /* Container untuk Ikon + Caption */
+        .header-menu-item {
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            cursor: pointer;
+            text-align: center;
+            padding: 0 5px; 
+            transition: background 0.2s;
+            border-radius: 50px;
+        }
+
+        .icon {
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px 8px; /* Padding ikon baru */
+            border-radius: 50%;
+            transition: .2s;
+            text-shadow: 0 0 8px var(--glow2);
+            display: inline-block; 
+            background: transparent !important; 
+            box-shadow: none !important;
+        }
+
+        .icon-caption {
+            font-size: 10px; /* Ukuran teks caption kecil */
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-shadow: none;
+            line-height: 1;
+            margin-top: -5px; /* Menaikkan teks sedikit agar lebih dekat ke ikon */
+        }
+        
+        /* Penyesuaian untuk tombol WA agar sesuai dengan layout baru */
+        header .icon.wa {
+            color: var(--glow1); 
+            text-shadow: 0 0 8px #00ff00; 
+            border: 1px solid #00ff00;
+            padding: 6px 10px; /* Jaga ukuran WA lebih besar */
+            margin-bottom: 0; 
+        }
+        header .icon.wa:hover {
+             background: rgba(0, 255, 0, 0.2); 
+             box-shadow: 0 0 15px #00ff00;
+        }
+        
+        /* Penyesuaian margin ikon yang lain */
+        .header-menu-item .icon {
+            margin-bottom: 2px;
+        }
+
+
+        .container {
+            position: relative;
+            z-index: 2; 
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 0 16px;
+            animation: fadeIn .8s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 24px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px var(--glow1);
+            color: var(--main-color);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(0,255,255,.25);
+            transition: .3s;
+        }
+        .card:hover {
+            box-shadow: 0 0 30px rgba(255,0,255,.45);
+            transform: translateY(-4px);
+        }
+        .card div strong {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .card div span {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--main-color);
+            text-shadow: 0 0 6px var(--glow1);
+        }
+        .btn {
+            background: transparent;
+            color: var(--glow1);
+            border: 1px solid var(--glow1);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+            box-shadow: 0 0 8px var(--glow1);
+        }
+        .btn:hover {
+            background: var(--glow1);
+            color: var(--main-bg);
+            box-shadow: 0 0 20px var(--glow1);
+        }
+        
+        body.light-mode .btn:hover {
+            color: var(--main-bg);
+        }
+
+
+        ul.list {
+            list-style: none;
+        }
+        ul.list li {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            margin-bottom: 12px;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 500;
+            box-shadow: 0 0 12px rgba(0,255,255,.15);
+            transition: .2s;
+            cursor: pointer; 
+        }
+        ul.list li:hover {
+            box-shadow: 0 0 20px rgba(255,0,255,.35);
+        }
+        
+        /* --- PERBAIKAN SCROLL SUB-LIST --- */
+        .sub-list { 
+            list-style: none;
+            padding-left: 15px;
+            margin-top: 8px;
+            font-size: 14px;
+            color: var(--glow1);
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 250px; /* Batasi tinggi maksimum untuk mengaktifkan scroll */
+            overflow-y: auto; /* Aktifkan scroll vertikal jika konten melebihi max-height */
+            overflow-x: hidden;
+            opacity: 1;
+            /* Scrollbar style di Webkit browsers */
+            scrollbar-width: thin;
+            scrollbar-color: var(--glow1) var(--main-bg);
+        }
+        .sub-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sub-list::-webkit-scrollbar-thumb {
+            background-color: var(--glow1);
+            border-radius: 10px;
+        }
+        .sub-list::-webkit-scrollbar-track {
+            background: var(--main-bg);
+        }
+        /* --- AKHIR PERBAIKAN SCROLL SUB-LIST --- */
+
+        .sub-list li {
+            background: none;
+            border: none;
+            padding: 4px 0;
+            margin-bottom: 4px;
+            box-shadow: none;
+            transition: none;
+            cursor: default;
+            color: inherit;
+        }
+        .sub-list li:hover {
+             transform: none;
+             box-shadow: none;
+        }
+        
+        .hidden-sublist {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden; 
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-top: 0;
+        }
+
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 100; 
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.85); 
+            backdrop-filter: blur(8px);
+            padding-top: 50px;
+        }
+
+        .modal-content {
+            background: var(--main-bg);
+            border: 2px solid var(--glow1);
+            border-radius: var(--radius);
+            margin: 0 auto; 
+            padding: 30px 20px;
+            width: 90%; 
+            max-width: 400px; 
+            position: relative;
+            box-shadow: 0 0 30px var(--glow1);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            color: var(--main-color);
+            position: absolute; 
+            top: 10px;
+            right: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 5px;
+            text-shadow: 0 0 8px var(--glow2);
+            z-index: 101;
+        }
+        .close-btn:hover, .close-btn:focus {
+            color: var(--glow2);
+            text-decoration: none;
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 5px;
+            font-size: 26px;
+            text-shadow: 0 0 10px var(--glow1);
+        }
+
+        .qris-instruction {
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .qris-box {
+            background: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px var(--glow2);
+        }
+        .qris-box img {
+            width: 100%;
+            height: auto;
+            max-width: 300px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .qris-steps {
+            color: var(--main-color);
+            margin-bottom: 20px;
+        }
+        .qris-steps ol {
+            list-style-type: none;
+            padding-left: 0;
+            font-size: 14px;
+        }
+        .qris-steps ol li {
+            margin-bottom: 8px;
+            border-left: 3px solid var(--glow1);
+            padding-left: 10px;
+            font-weight: 500;
+        }
+        
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+            text-decoration: none; 
+            display: block; 
+        }
+        .modal-btn.made {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.5);
+        }
+        .modal-btn.made:hover {
+            box-shadow: 0 4px 20px rgba(37, 117, 252, 0.7);
+            opacity: 0.9;
+        }
+        .modal-btn.confirm {
+            background: linear-gradient(90deg, #00b09b 0%, #96c93d 100%);
+            color: var(--main-bg);
+            box-shadow: 0 4px 15px rgba(0, 176, 155, 0.5);
+        }
+        .modal-btn.confirm:hover {
+            box-shadow: 0 4px 20px rgba(150, 201, 61, 0.7);
+            opacity: 0.9;
+        }
+
+        .calc-wrapper {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 0 30px rgba(0,255,255,.25);
+        }
+        #calcDisplay {
+            width: 100%;
+            font-size: 28px;
+            padding: 12px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 8px;
+            background: rgba(0,0,0,.4);
+            color: #fff;
+            text-align: right;
+            letter-spacing: 2px;
+            box-shadow: inset 0 0 8px rgba(0,255,255,.3);
+        }
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .calc-btn {
+            padding: 18px 0;
+            font-size: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: rgba(255,255,255,.08);
+            color: var(--main-color);
+            cursor: pointer;
+            transition: .2s;
+            box-shadow: 0 0 8px rgba(0,255,255,.15);
+        }
+        .calc-btn:hover {background: rgba(255,255,255,.15); box-shadow: 0 0 16px var(--glow1);}
+        .calc-btn.op {background: rgba(255,0,255,.15); border-color: var(--glow2); box-shadow: 0 0 12px var(--glow2);}
+        .calc-btn.eq {background: rgba(0,255,255,.25); border-color: var(--glow1); box-shadow: 0 0 12px var(--glow1); grid-column: span 2;}
+        .hidden {display:none;}
+        
+        /* --- Style Baru untuk Welcome Modal --- */
+        #welcomeModal {
+            padding-top: 0;
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            opacity: 0; 
+            transition: opacity 0.5s ease-out;
+            z-index: 1000; 
+        }
+        
+        #welcomeModal.show {
+            opacity: 1;
+        }
+
+        #welcomeModal .modal-content {
+            padding: 40px 20px;
+            max-width: 90%;
+            text-align: center;
+            border: 2px solid var(--glow1);
+            box-shadow: 0 0 50px var(--glow1), 0 0 20px var(--glow2);
+            background: var(--main-bg);
+        }
+
+        #welcomeText {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--main-color);
+            text-shadow: 0 0 10px var(--glow1);
+            letter-spacing: 2px;
+            white-space: nowrap; /* Penting: mencegah teks wrap saat diketik */
+            overflow: hidden; /* Penting: menyembunyikan teks yang belum diketik */
+            border-right: .15em solid var(--glow2); /* Cursor kedip */
+            animation: 
+                blink-caret .75s step-end infinite; /* Animasi kedip cursor */
+            /* Awalnya width: 0 agar bisa "diketik". Kita hapus width: 0 di CSS, dan kendalikan di JS */
+        }
+        
+        /* Animasi Cursor Kedip */
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--glow2); }
+        }
+        
+        /* Style untuk tombol Mulai (Button) */
+        #startTypingBtn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: 2px solid var(--glow2);
+            background: linear-gradient(45deg, var(--glow1), var(--glow2));
+            color: var(--main-bg);
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 0 15px var(--glow2);
+        }
+        
+        #startTypingBtn:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 25px var(--glow1);
+        }
+        
+        /* Class untuk teks yang belum diketik agar cursor tidak terlihat */
+        .typing-paused #welcomeText {
+            width: 0;
+            border-right: none;
+        }
+        /* --- Akhir Style Welcome Modal --- */
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dark-mode typing-paused"> 
+
+<audio id="backgroundMusic" controls loop style="display:none;">
+    <source src="https://files.catbox.moe/i63wkq.mp3" type="audio/mp3">
+</audio>
+
+<div id="particles"></div>
+
+<div id="welcomeModal" class="modal">
+    <div class="modal-content">
+        <div id="welcomeText"></div> 
+        <button id="startTypingBtn">KLIK UNTUK MASUK</button>
+    </div>
+</div>
+<header>
+    <div class="logo">PAYMENT 𝕽𝖞𝖚 𝕺𝖋𝖋𝖎𝖈𝖎𝖆𝖑</div>
+    <div class="icon-group">
+        <a href="https://wa.me/628811147684" target="_blank" class="icon wa" title="Hubungi via WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a> <span class="icon-caption">Admin</span>
+        </div>
+        
+        <div class="header-menu-item" id="menuContainer">
+            <span class="icon menu-icon" id="menuBtn" title="Buka Menu Produk & Layanan">☰</span>
+            <span class="icon-caption">MENU</span>
+        </div>
+        
+        <div class="header-menu-item" id="profileContainer">
+            <span class="icon profile-icon" id="profileBtn" title="Lihat Profil Admin">👤</span>
+            <span class="icon-caption">PROFIL</span>
+        </div>
+        
+        <div class="header-menu-item" id="themeContainer">
+            <span class="icon theme-icon" id="themeToggle" title="Ganti Mode Gelap/Terang">
+                <i class="fas fa-moon"></i>
+            </span>
+            <span class="icon-caption">TEMA</span>
+        </div>
+    </div>
+</header>
+
+<div id="homePage" class="container">
+    <h2>𝕾𝖊𝖑𝖆𝖒𝖆𝖙 𝕯𝖆𝖙𝖆𝖓𝖌 𝕯𝖎 𝕬𝖑𝖑 𝖕𝖗𝖔𝖉𝖚𝖐 𝕽𝖞𝖚 𝕺𝖋𝖋𝖎𝖈𝖎𝖆𝖑</h2>
+
+    <div class="card" id="qrisCard">
+        <div>
+            <strong>QRIS (All Payment)</strong><br>
+            <span id="qrisId">Scan untuk membayar</span>
+        </div>
+        <button class="btn" onclick="toggleQrisModal()">Tampilkan QR</button>
+    </div>
+
+    <div class="card"><div><strong>DANA</strong><br><span id="dana">08811147684</span></div><button class="btn" onclick="copyText('dana')">Copy</button></div>
+    <div class="card"><div><strong>WhatsApp</strong><br><span id="wa">08811147684</span></div><button class="btn" onclick="copyText('wa')">Copy</button></div>
+    <div class="card"><div><strong>DANA</strong><br><span id="dana">08811147684</span></div><button class="btn" onclick="copyText('WA2')">Copy</button></div>
+    <div class="card"><div><strong>WhatsApp</strong><br><span id="Wa2">6285702812594</span></div><button class="btn" onclick="copyText('WA2')">Copy</button></div>
+    <div class="card"><div><strong>TELEGRAM</strong><br><span id="TELEGRAM">@Ryoyun</span></div><button class="btn" onclick="copyText('TELEGRAM')">Copy</button></div>
+    <div class="card"><div><strong>TikTok</strong><br><span id="tiktok">@prastya123</span></div><button class="btn" onclick="copyText('tiktok')">Copy</button></div>
+</div>
+
+<div id="menuPage" class="container hidden">
+    <h2>PILIHAN PRODUK</h2>
+    <ul class="list">
+        <li onclick="showPage('listPanelPage')">List Panel</li>
+        <li onclick="showPage('listScriptPage')">List Script & Layanan</li>
+        <li onclick="showPage('calcPage')">Kalkulator</li>
+    </ul>
+    <button class="btn" onclick="showPage('homePage')">Back</button>
+</div>
+
+<div id="listPanelPage" class="container hidden">
+    <h2>LIST PANEL</h2>
+    <ul class="list">
+        <li onclick="toggleSublist(this)">
+            Panel Pterodactyl
+            <ul class="sub-list hidden-sublist">
+                <li>1 GB Rp 1.000</li>
+                <li>2 GB Rp 2.000</li>
+                 <li>3 GB Rp 3.000</li>
+                  <li>4 GB Rp 4.000</li>
+                   <li>5 GB Rp 5.000</li>
+                    <li>6 GB Rp 6.000</li>
+                     <li>7 GB Rp 7.000</li>
+                      <li>8 GB Rp 8.000</li>
+                <li>Unlimited RAM:Rp 8.000</li>
+            </ul>
+        </li>
+        
+        <li onclick="toggleSublist(this)">
+            Panel private
+            <ul class="sub-list hidden-sublist">
+               <li>1 GB Rp2.000</li>
+                <li>2 GB Rp3.000</li>
+                 <li>3 GB Rp4.000</li>
+                  <li>4 GB Rp5.000</li>
+                   <li>5 GB Rp6.000</li>
+                    <li>6 GB Rp7.000</li>
+                     <li>7 GB Rp8.000</li>
+                     <li>8 GB Rp9.0000</li>
+                     <li>9 Gb Rp10.000</li>
+                     <li>10 GB Rp11.000</li>
+                      <li>Unlimited RAM  Rp12.000</li>
+            </ul>
+        </li>
+
+        <li onclick="toggleSublist(this)">
+            Adp & Ress
+            <ul class="sub-list hidden-sublist">
+                 <li>Admin Panel: Rp 20.000</li>
+                 <li>Resseler Panel: Rp 10.000</li>
+                 <li>Pt Panel: Rp.27.000</li>
+                 <li>Owner Panel: Rp.33.000</li>
+            </ul>
+        </li>
+        
+        <li onclick="toggleSublist(this)">
+            Premium Private bot
+            <ul class="sub-list hidden-sublist">
+                 <li>Prem 3 day: 3.000</li>
+                 <li>Prem 7 day: 10.000 </li>
+                 <li>Prem 30 day: 20.000 </li>
+                 <li>Prem 60 day: 35.000</li>
+                 <li>Prem 90 day: 47.000</li>
+                 <li>Prem 365 day: 155.000</li>
+               </ul>
+           </li>
+           
+        <li onclick="toggleSublist(this)">
+            Premium + add Gc
+            <ul class="sub-list hidden-sublist">
+        <li>3 day: 7.000</li>
+        
+        <li>7 day: 15.000</li>
+        
+        <li>30 day: 27.000</li>
+        
+        <li>60 day: 42.000</li>
+        
+        <li>90 day: 55.000</li>
+        
+        <li>365 day: 165.000</li>
+        
+        </li>
+     </ul>
+    </li>
+        <li onclick="toggleSublist(this)">
+            Script bot Md/Bug/Cpanel
+            <ul class="sub-list hidden-sublist">
+                <li>Script Md: Rp 50.000</li>
+                <li>Script Bug justin: Rp 50.000 (no up)</li>
+                <li>Justi Full up: Rp 80.000</li>
+                <li>Script Cpanel Tele: Rp 25.000</li>
+                <li>Sc bug crasher: Rp 30.000</li>
+            </ul>
+        </li>
+    </ul>
+    
+    <button class="btn" onclick="showPage('menuPage')">Back</button>
+</div>
+
+<div id="listScriptPage" class="container hidden">
+    <h2>LIST LAYANAN Lainnya</h2>
+    <ul class="list">
+        <li>– Top-Up All Game</li>
+        <li>– Script Bot WhatsApp</li>
+        <li>– Prem/Sewa Bot</li>
+        <li>– Aplikasi QRIS No KTP</li>
+        <li>– Aplikasi Nonton Bioskop</li>
+        <li>– 150 Aplikasi JB</li>
+    </ul>
+    <button class="btn" onclick="showPage('menuPage')">Back</button>
+</div>
+
+<div id="calcPage" class="container hidden">
+    <h2>KALKULATOR</h2>
+    <div class="calc-wrapper">
+        <input id="calcDisplay" type="text" disabled>
+        <div class="calc-grid">
+            <button class="calc-btn" onclick="calcPress('7')">7</button>
+            <button class="calc-btn" onclick="calcPress('8')">8</button>
+            <button class="calc-btn" onclick="calcPress('9')">9</button>
+            <button class="calc-btn op" onclick="calcPress('/')">÷</button>
+            <button class="calc-btn" onclick="calcPress('4')">4</button>
+            <button class="calc-btn" onclick="calcPress('5')">5</button>
+            <button class="calc-btn" onclick="calcPress('6')">6</button>
+            <button class="calc-btn op" onclick="calcPress('*')">×</button>
+            <button class="calc-btn" onclick="calcPress('1')">1</button>
+            <button class="calc-btn" onclick="calcPress('2')">2</button>
+            <button class="calc-btn" onclick="calcPress('3')">3</button>
+            <button class="calc-btn op" onclick="calcPress('-')">−</button>
+            <button class="calc-btn" onclick="calcPress('0')">0</button>
+            <button class="calc-btn" onclick="calcClear()">C</button>
+            <button class="calc-btn eq" onclick="calcEqual()">=</button>
+            <button class="calc-btn op" onclick="calcPress('+')">+</button>
+        </div>
+    </div>
+    <button class="btn" style="margin-top:16px" onclick="showPage('menuPage')">Back</button>
+</div>
+
+<div id="profilePage" class="container hidden">
+    <h2>PROFIL Ryu</h2>
+    
+    <div class="card" style="border: 1px solid var(--glow2); box-shadow: 0 0 20px rgba(255, 0, 255, 0.25); margin-bottom: 30px; display: block;">
+        <div style="flex-direction: column; align-items: flex-start;">
+            <strong style="font-size: 16px; color: var(--glow2);">Panduan Menu Profil & Tampilan</strong>
+            <ul style="list-style: none; padding-left: 0; margin-top: 10px; font-size: 14px; color: var(--text-secondary);">
+                <li style="margin-bottom: 5px;">📞 Ikon WhatsApp: Langsung hubungi admin Ryu.</li>
+                <li style="margin-bottom: 5px;">☰ Ikon Menu: Daftar Produk dan Kalkulator.</li>
+                <li style="margin-bottom: 5px;">👤 Ikon Profil: Informasi detail admin (Halaman ini).</li>
+                <li>🌙 Ikon Tema: Ganti Mode Gelap atau Terang.</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="card" style="display: block;">
+        <div style="margin-bottom: 15px;">
+            <strong style="font-size: 14px; color: var(--text-secondary);">Nama Profil</strong><br>
+            <span style="font-size: 18px; font-weight: 700; color: var(--main-color); text-shadow: 0 0 6px var(--glow1);">𝕽𝖞𝖚 𝕺𝖋𝖋𝖎𝖈𝖎𝖆𝖑</span>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <strong style="font-size: 14px; color: var(--text-secondary);">Nomor Kontak Admin (WA)</strong><br>
+            <span style="font-size: 18px; font-weight: 700; color: var(--main-color); text-shadow: 0 0 6px var(--glow1);">08811147684</span>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <strong style="font-size: 14px; color: var(--text-secondary);">Nomor Kontak Admin (TELEGRAM)</strong><br>
+            <span style="font-size: 18px; font-weight: 700; color: var(--main-color); text-shadow: 0 0 6px var(--glow1);">t.me/Ryoyun</span>
+        </div>
+        
+        <div style="margin-bottom: 0;">
+            <strong style="font-size: 14px; color: var(--text-secondary);">Deskripsi Tujuan Website</strong><br>
+            <span style="font-size: 16px; font-weight: 500; color: var(--main-color);">Memudahkan kalian  untuk melakukan transaksi Dengan Admin Ryu</span>
+        </div>
+    </div>
+    
+    <button class="btn" onclick="showPage('homePage')" style="margin-top: 20px; width: 100%;">Back To Menu</button>
+</div>
+<div id="qrisModal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-btn" onclick="toggleQrisModal()">×</span>
+        <h2>QRIS Payment</h2>
+        <p class="qris-instruction">Scan qris di bawah ini untuk melakukan pembayaran</p>
+        
+        <div class="qris-box">
+            <img src="https://files.catbox.moe/56jlr8.jpeg" alt="QRIS Code Besar"> 
+        </div>
+
+        <div class="qris-steps">
+            <ol>
+              <li>Maaf Qris sedang eror</li>
+                <li>Buka aplikasi perbankan/e-walet anda</li>
+                <li>Pilih pembayaran QRIS</li>
+                <li>Pindai kode ini</li>
+                <li>Konfirmasikan pembayaran</li>
+            </ol>
+        </div>
+        
+        <div class="modal-actions">
+            <button class="modal-btn made" onclick="alert('Terima kasih telah order')">I've Made the Payment</button>
+            <a href="https://wa.me/628811147684" target="_blank" class="modal-btn confirm">Confirm via WA</a>
+        </div>
+    </div>
+</div>
+
+<script>
+// --- Mode Gelap/Terang Logic (TIDAK BERUBAH) ---
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+const themeIcon = themeToggle.querySelector('i');
+
+function saveTheme(theme) {
+    localStorage.setItem('theme', theme);
+}
+
+function loadTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        body.classList.add('light-mode');
+        themeIcon.className = 'fas fa-sun';
+    } else {
+        body.classList.remove('light-mode');
+        themeIcon.className = 'fas fa-moon';
+    }
+}
+
+function toggleTheme() {
+    if (body.classList.contains('light-mode')) {
+        body.classList.remove('light-mode');
+        themeIcon.className = 'fas fa-moon';
+        saveTheme('dark');
+    } else {
+        body.classList.add('light-mode');
+        themeIcon.className = 'fas fa-sun';
+        saveTheme('light');
+    }
+}
+
+themeToggle.addEventListener('click', toggleTheme);
+
+// --- Fungsi Lainnya (TIDAK BERUBAH) ---
+
+function showPage(pageId){document.querySelectorAll('.container').forEach(c=>c.classList.add('hidden'));document.getElementById(pageId).classList.remove('hidden');}
+function copyText(id){const t=document.getElementById(id).innerText;navigator.clipboard.writeText(t);alert('Tersalin: '+t);}
+
+// Perubahan handler klik untuk elemen div baru
+document.getElementById('menuContainer').onclick = () => showPage('menuPage');
+document.getElementById('profileContainer').onclick = () => showPage('profilePage');
+
+function toggleQrisModal() {
+    const modal = document.getElementById('qrisModal');
+    if (modal.style.display === 'block') {
+        modal.style.display = 'none';
+    } else {
+        modal.style.display = 'block';
+    }
+}
+
+const particles=document.getElementById('particles');function createParticle(){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(Math.random()*3+3)+'s';p.style.opacity=Math.random();particles.appendChild(p);setTimeout(()=>p.remove(),6000);}setInterval(createParticle,100);
+
+function toggleSublist(element) {
+    const sublist = element.querySelector('.sub-list');
+    
+    if (sublist) {
+        // Tutup sublist lain yang terbuka
+        document.querySelectorAll('#listPanelPage .sub-list').forEach(list => {
+            if (list !== sublist && !list.classList.contains('hidden-sublist')) {
+                list.classList.add('hidden-sublist');
+            }
+        });
+        
+        sublist.classList.toggle('hidden-sublist');
+    }
+}
+
+
+// ==============================================
+// LOGIC ANIMASI SAMBUTAN DENGAN INTERAKSI PENGGUNA
+const welcomeTextElement = document.getElementById('welcomeText');
+const startTypingBtn = document.getElementById('startTypingBtn');
+const welcomeModal = document.getElementById('welcomeModal');
+const bodyEl = document.body;
+
+const textToType = "𝕾𝖊𝖑𝖆𝖒𝖆𝖙 𝕯𝖆𝖙𝖆𝖓𝖌 𝕯𝖎 𝕬𝖑𝖑 𝖕𝖗𝖔𝖉𝖚𝖐 ";
+let i = 0;
+const typingSpeed = 70; 
+
+function typeWriter() {
+    // Pastikan tombol Start hilang saat mengetik
+    startTypingBtn.style.display = 'none';
+    
+    // Aktifkan cursor kedip (hanya border-right yang aktif di CSS)
+    welcomeTextElement.style.width = 'fit-content';
+    welcomeTextElement.style.borderRight = '.15em solid var(--glow2)'; 
+    bodyEl.classList.remove('typing-paused'); // Hapus class yang menyembunyikan cursor
+    
+    if (i < textToType.length) {
+        welcomeTextElement.innerHTML += textToType.charAt(i);
+        i++;
+        setTimeout(typeWriter, typingSpeed);
+    } else {
+        // Setelah selesai mengetik
+        welcomeTextElement.style.borderRight = 'none'; // Hapus cursor kedip
+        
+        // Panggil fungsi untuk menghilangkan modal setelah jeda 1 detik
+        setTimeout(() => {
+             welcomeModal.classList.remove('show');
+             // Sembunyikan sepenuhnya setelah transisi opacity (0.5s)
+             setTimeout(() => {
+                 welcomeModal.style.display = 'none';
+             }, 500); 
+        }, 1000); 
+    }
+}
+
+function startExperience() {
+    // 1. Coba putar musik
+    const music = document.getElementById('backgroundMusic');
+    if (music) {
+        music.volume = 0.5; 
+        music.play().catch(error => {
+            console.log("Musik tidak bisa diputar otomatis.");
+        });
+    }
+
+    // 2. Sembunyikan tombol
+    startTypingBtn.style.display = 'none';
+    
+    // 3. Mulai efek mengetik
+    typeWriter(); 
+}
+
+
+function showWelcomeAnimation() {
+    // Teks awal sebelum diketik (kosong)
+    welcomeTextElement.innerHTML = ''; 
+    
+    // 1. Tampilkan modal
+    welcomeModal.style.display = 'flex'; 
+    setTimeout(() => {
+        welcomeModal.classList.add('show');
+    }, 50); 
+    
+    // 2. Tambahkan event listener pada tombol
+    startTypingBtn.addEventListener('click', startExperience, { once: true }); // {once: true} agar event hanya berjalan sekali
+}
+// ==============================================
+
+
+// --- Kalkulator Logic (TIDAK BERUBAH) ---
+const display = document.getElementById('calcDisplay');
+let currentInput = '';
+let operator = null;
+let firstOperand = null;
+
+function calcPress(value) {
+    if (value >= '0' && value <= '9' || value === '.') {
+        if (value === '.' && currentInput.includes('.')) return;
+        currentInput += value;
+    } else if (['+', '-', '*', '/'].includes(value)) {
+        if (currentInput !== '' && firstOperand === null) {
+            firstOperand = parseFloat(currentInput);
+            operator = value;
+            currentInput = '';
+        } else if (currentInput !== '' && firstOperand !== null) {
+            calcEqual();
+            operator = value;
+        } else if (firstOperand !== null && currentInput === '') {
+            operator = value;
+        }
+    }
+    updateDisplay();
+}
+
+function updateDisplay() {
+    let displayValue = '';
+    if (firstOperand !== null) {
+        displayValue += firstOperand;
+    }
+    
+    if (operator !== null) {
+        let displayOperator = operator;
+        if (operator === '*') displayOperator = '×';
+        if (operator === '/') displayOperator = '÷';
+        displayValue += ' ' + displayOperator;
+    }
+    
+    displayValue += ' ' + currentInput;
+    
+    if (displayValue.trim() === '') {
+        display.value = '0';
+    } else {
+        display.value = displayValue.trim();
+    }
+}
+
+
+function calcEqual() {
+    if (firstOperand === null || operator === null || currentInput === '') return;
+
+    const secondOperand = parseFloat(currentInput);
+    let result = 0;
+
+    try {
+        switch (operator) {
+            case '+': result = firstOperand + secondOperand; break;
+            case '-': result = firstOperand - secondOperand; break;
+            case '*': result = firstOperand * secondOperand; break;
+            case '/': 
+                if (secondOperand === 0) {
+                    display.value = "Error: Division by Zero";
+                    calcClear();
+                    return;
+                }
+                result = firstOperand / secondOperand; 
+                break;
+            default: return;
+        }
+
+        firstOperand = result;
+        currentInput = '';
+        operator = null;
+        
+        display.value = parseFloat(result.toFixed(10)).toString();
+
+    } catch (e) {
+        display.value = "Error";
+        calcClear();
+    }
+}
+
+function calcClear() {
+    currentInput = '';
+    operator = null;
+    firstOperand = null;
+    display.value = '0';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Memuat tema saat halaman dimuat
+    loadTheme();
+    
+    // Panggil animasi sambutan saat DOM siap
+    showWelcomeAnimation();
+    
+    calcClear(); 
+});
+
+</script>
+
+</body>
+</html>
